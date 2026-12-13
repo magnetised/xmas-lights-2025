@@ -176,6 +176,50 @@ const BORDER: [&str; 8] = [
 
 ];
 
+const BLUES: [Rgba; 7] = [
+    Rgba {
+        r: 209f32 / 255f32,
+        g: 255f32 / 255f32,
+        b: 249f32 / 255f32,
+        a: 1.0,
+    },
+    Rgba {
+        r: 135f32 / 255f32,
+        g: 255f32 / 255f32,
+        b: 255f32 / 255f32,
+        a: 1.0,
+    },
+    Rgba {
+        r: 66f32 / 255f32,
+        g: 179f32 / 255f32,
+        b: 227f32 / 255f32,
+        a: 1.0,
+    },
+    Rgba {
+        r: 26f32 / 255f32,
+        g: 122f32 / 255f32,
+        b: 186f32 / 255f32,
+        a: 1.0,
+    },
+    Rgba {
+        r: 22f32 / 255f32,
+        g: 76f32 / 255f32,
+        b: 138f32 / 255f32,
+        a: 1.0,
+    },
+    Rgba {
+        r: 15f32 / 255f32,
+        g: 45f32 / 255f32,
+        b: 89f32 / 255f32,
+        a: 1.0,
+    },
+    Rgba {
+        r: 9f32 / 255f32,
+        g: 23f32 / 255f32,
+        b: 38f32 / 255f32,
+        a: 1.0,
+    },
+];
 const COLOURS: [SpriteColour; 8] = [
     (
         "1",
@@ -254,20 +298,21 @@ const COLOURS: [SpriteColour; 8] = [
 pub struct Lia {
     points: Points,
     hue: f32,
+    index: f32,
     w: usize,
     h: usize,
 }
 
 impl Lia {
-    pub fn large(x: i32, y: i32) -> Box<Self> {
-        let sprite = Sprite::new(&LARGE, &COLOURS);
-        Box::new(Lia {
-            points: sprite.render_at(x, y),
-            hue: 0.0,
-            w: sprite.w,
-            h: sprite.h,
-        })
-    }
+    // pub fn large(x: i32, y: i32) -> Box<Self> {
+    //     let sprite = Sprite::new(&LARGE, &COLOURS);
+    //     Box::new(Lia {
+    //         points: sprite.render_at(x, y),
+    //         hue: 0.0,
+    //         w: sprite.w,
+    //         h: sprite.h,
+    //     })
+    // }
     pub fn stripy(x: i32, y: i32) -> Box<dyn Animate> {
         let sprite_1 = Sprite::new(&STRIPY_1, &COLOURS);
         let sprite_2 = Sprite::new(&STRIPY_2, &COLOURS);
@@ -275,8 +320,8 @@ impl Lia {
         let sprite_4 = Sprite::new(&STRIPY_4, &COLOURS);
         let sprite_5 = Sprite::new(&STRIPY_5, &COLOURS);
         let sprite_6 = Sprite::new(&STRIPY_6, &COLOURS);
-        // let sprite_7 = Sprite::new(&STRIPY_7, &COLOURS);
-        let number = Sprite::new(&NUMBER_7, &COLOURS);
+        let sprite_7 = Sprite::new(&STRIPY_7, &COLOURS);
+        // let number = Sprite::new(&NUMBER_7, &COLOURS);
         // let border = Sprite::new_at(&BORDER, &COLOURS, x, y);
 
         // Box::new(Lia {
@@ -289,46 +334,53 @@ impl Lia {
             Box::new(Lia {
                 points: sprite_1.render_at(x, y),
                 hue: 0.0,
+                index: 0.0,
                 w: sprite_1.w,
                 h: sprite_1.h,
             }),
             Box::new(Lia {
                 points: sprite_2.render_at(x, y),
                 hue: 45.0,
+                index: 1.0,
                 w: sprite_2.w,
                 h: sprite_2.h,
             }),
             Box::new(Lia {
                 points: sprite_3.render_at(x, y),
                 hue: 90.0,
+                index: 2.0,
                 w: sprite_3.w,
                 h: sprite_3.h,
             }),
             Box::new(Lia {
                 points: sprite_4.render_at(x, y),
                 hue: 135.0,
+                index: 3.0,
                 w: sprite_4.w,
                 h: sprite_4.h,
             }),
             Box::new(Lia {
                 points: sprite_5.render_at(x, y),
                 hue: 180.0,
+                index: 4.0,
                 w: sprite_5.w,
                 h: sprite_5.h,
             }),
             Box::new(Lia {
                 points: sprite_6.render_at(x, y),
                 hue: 225.0,
+                index: 5.0,
                 w: sprite_6.w,
                 h: sprite_6.h,
             }),
-            Box::new(number),
-            // Box::new(Lia {
-            //     points: sprite_7.render_at(x, y),
-            //     hue: 270.0,
-            //     w: sprite_7.w,
-            //     h: sprite_7.h,
-            // }),
+            // Box::new(number),
+            Box::new(Lia {
+                points: sprite_7.render_at(x, y),
+                hue: 270.0,
+                index: 6.0,
+                w: sprite_7.w,
+                h: sprite_7.h,
+            }),
         ])
     }
 }
@@ -336,20 +388,33 @@ impl Lia {
 impl Animate for Lia {
     fn step(&mut self) -> Points {
         self.hue = (self.hue + 1.8) % 360.0;
-        let hsva = HSVa {
-            h: self.hue,
-            s: 1.0,
-            v: 1.0,
-            a: 1.0,
-        };
-        let rgba = hsv_to_rgb(hsva);
+        self.index = (self.index + 0.1) % (BLUES.len() as f32);
         let p: Points = self
             .points
             .iter()
-            .map(|p| Point { c: rgba, ..*p })
+            .map(|p| Point {
+                c: BLUES[(BLUES.len() - 1) - self.index.floor() as usize],
+                ..*p
+            })
             .collect();
         return p;
     }
+    // fn step(&mut self) -> Points {
+    //     self.hue = (self.hue + 1.8) % 360.0;
+    //     let hsva = HSVa {
+    //         h: self.hue,
+    //         s: 1.0,
+    //         v: 1.0,
+    //         a: 1.0,
+    //     };
+    //     let rgba = hsv_to_rgb(hsva);
+    //     let p: Points = self
+    //         .points
+    //         .iter()
+    //         .map(|p| Point { c: rgba, ..*p })
+    //         .collect();
+    //     return p;
+    // }
     fn width(&self) -> usize {
         self.w
     }
