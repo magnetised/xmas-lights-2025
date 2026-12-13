@@ -1,4 +1,4 @@
-use crate::display::{Animate, Group, HSVa, Point, Points, Rgba, Sprite, SpriteColour, hsv_to_rgb};
+use crate::display::{hsv_to_rgb, Animate, Group, HSVa, Point, Points, Rgba, Sprite, SpriteColour};
 
 #[rustfmt::skip]
 const LARGE: [&str; 10] = [
@@ -247,4 +247,5 @@ impl Animate for Seventeen {
     fn height(&self) -> usize {
         self.h
     }
+    fn reset(&mut self) {}
 }

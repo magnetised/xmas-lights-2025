@@ -66,6 +66,7 @@ impl Animate for Part {
     fn height(&self) -> usize {
         self.part.height()
     }
+    fn reset(&mut self) {}
 }
 impl Part {
     fn width(&self) -> usize {
@@ -101,4 +102,5 @@ impl Animate for Train {
     fn height(&self) -> usize {
         self.h
     }
+    fn reset(&mut self) {}
 }

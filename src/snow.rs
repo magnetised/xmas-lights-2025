@@ -88,4 +88,5 @@ impl Animate for Snow {
     fn height(&self) -> usize {
         HEIGHT
     }
+    fn reset(&mut self) {}
 }

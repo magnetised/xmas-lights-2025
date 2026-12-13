@@ -95,4 +95,5 @@ impl Animate for Bounce {
     fn height(&self) -> usize {
         HEIGHT
     }
+    fn reset(&mut self) {}
 }

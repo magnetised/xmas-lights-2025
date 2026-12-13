@@ -322,14 +322,7 @@ impl Lia {
         let sprite_6 = Sprite::new(&STRIPY_6, &COLOURS);
         let sprite_7 = Sprite::new(&STRIPY_7, &COLOURS);
         let number = Sprite::new(&NUMBER_7, &COLOURS);
-        // let border = Sprite::new_at(&BORDER, &COLOURS, x, y);
 
-        // Box::new(Lia {
-        //     points: sprite.render_at(x, y),
-        //     hue: 0.0,
-        //     w: sprite.w,
-        //     h: sprite.h,
-        // })
         Group::new(vec![
             Box::new(Lia {
                 points: sprite_1.render_at(x, y),
@@ -421,4 +414,5 @@ impl Animate for Lia {
     fn height(&self) -> usize {
         self.h
     }
+    fn reset(&mut self) {}
 }

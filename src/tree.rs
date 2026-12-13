@@ -154,6 +154,7 @@ impl Animate for Light {
     fn height(&self) -> usize {
         self.point.y as usize
     }
+    fn reset(&mut self) {}
 }
 
 impl Animate for Tree {
@@ -166,4 +167,5 @@ impl Animate for Tree {
     fn height(&self) -> usize {
         self.sprite.height()
     }
+    fn reset(&mut self) {}
 }

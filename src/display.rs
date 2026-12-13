@@ -100,18 +100,29 @@ impl Sprite {
         };
     }
 
-    pub fn position(&mut self, x: i32, y: i32) -> &Self {
-        self.x = x;
-        self.y = y;
-        self
+    /// Returns a copy at the new position. The original does not change.
+    pub fn position(&self, x: i32, y: i32) -> Self {
+        Self {
+            x,
+            y,
+            ..self.clone()
+        }
     }
 
-    pub fn flip(&mut self) -> &Self {
-        self.d = match self.d {
-            Direction::Normal => Direction::Flipped,
-            Direction::Flipped => Direction::Normal,
-        };
-        self
+    /// Returns a copy that is moved by (dx, dy). The original does not change.
+    pub fn offset(&self, dx: i32, dy: i32) -> Self {
+        self.position(self.x + dx, self.y + dy)
+    }
+
+    /// Returns a flipped copy. The original does not change.
+    pub fn flip(&self) -> Self {
+        Self {
+            d: match self.d {
+                Direction::Normal => Direction::Flipped,
+                Direction::Flipped => Direction::Normal,
+            },
+            ..self.clone()
+        }
     }
 
     pub fn render(&self) -> Points {
@@ -135,6 +146,17 @@ impl Sprite {
             })
             .collect()
     }
+
+    pub fn tint(&self, color: Rgba) -> Self {
+        Self {
+            points: self
+                .points
+                .iter()
+                .map(|p| Point { c: color, ..*p })
+                .collect(),
+            ..self.clone()
+        }
+    }
 }
 
 impl Animate for Sprite {
@@ -147,6 +169,7 @@ impl Animate for Sprite {
     fn height(&self) -> usize {
         self.h
     }
+    fn reset(&mut self) {}
 }
 
 const CLEAR: F32x4Rgba = F32x4Rgba {
@@ -166,6 +189,7 @@ pub trait Animate {
     fn step(&mut self) -> Vec<Point>;
     fn width(&self) -> usize;
     fn height(&self) -> usize;
+    fn reset(&mut self);
 }
 
 #[derive(Clone, Debug)]
@@ -342,4 +366,5 @@ impl Animate for Group {
     fn height(&self) -> usize {
         self.h
     }
+    fn reset(&mut self) {}
 }

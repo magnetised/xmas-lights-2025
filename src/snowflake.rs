@@ -106,4 +106,5 @@ impl Animate for Snowflake {
     fn height(&self) -> usize {
         HEIGHT
     }
+    fn reset(&mut self) {}
 }

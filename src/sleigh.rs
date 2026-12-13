@@ -57,4 +57,5 @@ impl Animate for Sleigh {
     fn height(&self) -> usize {
         self.cargo.height().max(self.sleigh.height())
     }
+    fn reset(&mut self) {}
 }

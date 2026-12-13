@@ -60,4 +60,5 @@ impl Animate for Animation {
     fn height(&self) -> usize {
         self.h
     }
+    fn reset(&mut self) {}
 }

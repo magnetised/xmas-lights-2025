@@ -39,4 +39,5 @@ impl Animate for Square {
     fn height(&self) -> usize {
         3
     }
+    fn reset(&mut self) {}
 }

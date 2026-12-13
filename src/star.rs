@@ -140,6 +140,7 @@ impl Animate for Speck {
     fn height(&self) -> usize {
         self.y as usize + 1
     }
+    fn reset(&mut self) {}
 }
 impl Animate for Star {
     fn step(&mut self) -> Points {
@@ -154,6 +155,7 @@ impl Animate for Star {
     fn height(&self) -> usize {
         FRAME_0.len()
     }
+    fn reset(&mut self) {}
 }
 
 impl Animate for Layer {
@@ -180,4 +182,5 @@ impl Animate for Layer {
     fn height(&self) -> usize {
         self.sprite.height()
     }
+    fn reset(&mut self) {}
 }

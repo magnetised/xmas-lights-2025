@@ -76,4 +76,5 @@ impl Animate for Present {
     fn height(&self) -> usize {
         self.h
     }
+    fn reset(&mut self) {}
 }

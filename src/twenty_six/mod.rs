@@ -1,28 +1,58 @@
 use crate::display::{Animate, Group};
 use crate::snow;
+use crate::star;
+use crate::steps::{Step, Steps};
+use std::time::Duration;
 pub(crate) mod aine;
 pub(crate) mod fifteen;
 pub(crate) mod lia;
 pub(crate) mod santa;
 
 pub fn animation() -> Vec<Box<dyn Animate>> {
-    vec![
-        // Group::new(vec![
-        //     fifteen::Fifteen::small(0, 14),
-        //     santa::Santa::new(0, 0),
-        //     snow::Snow::new(1, 5),
-        //     snow::Snow::new(2, 8),
-        //     snow::Snow::new(3, 15),
-        //     snow::Snow::new(4, 25),
-        // ]),
-        Group::new(vec![
-            lia::Lia::stripy(0, 0),
-            // snow::Snow::new(1, 5),
-            // snow::Snow::new(2, 8),
-            // snow::Snow::new(3, 15),
-            // snow::Snow::new(4, 25),
-        ]),
-    ]
+    let steps = vec![
+        Step {
+            start_t: Duration::from_millis(0),
+            end_t: Duration::from_millis(10_000),
+            sprites: vec![fifteen::Fifteen::small(0, 14), santa::Santa::new(0, 0)],
+        },
+        Step {
+            start_t: Duration::from_millis(10_000),
+            end_t: Duration::from_millis(20_000),
+            sprites: vec![lia::Lia::stripy(0, 0)],
+        },
+        Step {
+            start_t: Duration::from_millis(20_000),
+            end_t: Duration::from_millis(30_000),
+            sprites: vec![aine::Aine::new()],
+        },
+    ];
+    vec![Box::new(Steps::new(steps))]
+    // vec![
+    //     Steps::new
+    //     // Group::new(vec![
+    //     //     fifteen::Fifteen::small(0, 14),
+    //     //     santa::Santa::new(0, 0),
+    //     //     snow::Snow::new(1, 5),
+    //     //     snow::Snow::new(2, 8),
+    //     //     snow::Snow::new(3, 15),
+    //     //     snow::Snow::new(4, 25),
+    //     // ]),
+    //     // Group::new(vec![
+    //     //     lia::Lia::stripy(0, 0),
+    //     //     // snow::Snow::new(1, 5),
+    //     //     // snow::Snow::new(2, 8),
+    //     //     // snow::Snow::new(3, 15),
+    //     //     // snow::Snow::new(4, 25),
+    //     // ]),
+    //     Group::new(vec![
+    //         // star::Star::sprinkle(10),
+    //         aine::Aine::new(),
+    //         // snow::Snow::new(1, 5),
+    //         // snow::Snow::new(2, 8),
+    //         // snow::Snow::new(3, 15),
+    //         // snow::Snow::new(4, 25),
+    //     ]),
+    // ]
     // vec![
     //     fifteen::Fifteen::small(0, 14),
     //     // santa::Santa::new(0, 0),
