@@ -16,6 +16,12 @@ pub struct HSVa {
 }
 
 pub const BLACK: Rgb = (0, 0, 0);
+pub const BLACKA: Rgba = Rgba {
+    r: 0.6,
+    g: 0.6,
+    b: 0.6,
+    a: 1.0,
+};
 pub const WHITE: Rgba = Rgba {
     r: 0.6,
     g: 0.6,
