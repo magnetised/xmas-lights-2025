@@ -1,5 +1,4 @@
-use crate::animation::Animation;
-use crate::display::{darken, rgba, Animate, Group, Point, Points, Rgba, Sprite, SpriteColour};
+use crate::display::{Animate, Group, Point, Points, Rgba, Sprite, SpriteColour};
 use rand::prelude::*;
 
 #[rustfmt::skip]

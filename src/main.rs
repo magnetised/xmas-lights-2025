@@ -20,7 +20,7 @@ mod terminal;
 mod train;
 mod tree;
 
-use display::{Animate, Display, Group, Layer, Points, rgba};
+use display::{rgba, Animate, Display, Group, Layer, Points};
 use train::board;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -34,7 +34,46 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut grid = display::array(display::BLACK);
 
     // first is at top, so over everything else
-    let mut layers: Vec<Box<dyn Animate>> = vec![
+    let mut layers: Vec<Box<dyn Animate>> = display_2025();
+
+    layers.reverse();
+
+    let mut display = display_impl();
+
+    loop {
+        let animated: Vec<Points> = layers
+            .iter_mut()
+            .map(|animation| animation.step())
+            .collect();
+
+        let mut base = Layer::filled_with(rgba(0.0, 0.0, 0.0, 1.0));
+
+        for layer in animated.iter() {
+            for point in layer {
+                if point.x >= 0
+                    && point.x < display::WIDTH as i32
+                    && point.y >= 0
+                    && point.y < display::HEIGHT as i32
+                {
+                    base.blend(point.x as usize, point.y as usize, point.c)
+                }
+            }
+        }
+        for y in 0..display::HEIGHT {
+            for x in 0..display::WIDTH {
+                let blended = base.get(x, y);
+                let rgb = display::rgba_to_rgb(blended);
+                _ = grid.set(y, x, rgb);
+            }
+        }
+        display.render(&grid);
+
+        thread::sleep(Duration::from_millis(32));
+    }
+}
+
+fn display_2025() -> Vec<Box<dyn Animate>> {
+    vec![
         // star::Star::new(10, 0),
         // snowflake::Snowflake::new(),
         train::Train::new(
@@ -94,42 +133,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         snow::Snow::new(3, 15),
         snow::Snow::new(4, 25),
         star::Star::sprinkle(15),
-    ];
-
-    layers.reverse();
-
-    let mut display = display_impl();
-
-    loop {
-        let animated: Vec<Points> = layers
-            .iter_mut()
-            .map(|animation| animation.step())
-            .collect();
-
-        let mut base = Layer::filled_with(rgba(0.0, 0.0, 0.0, 1.0));
-
-        for layer in animated.iter() {
-            for point in layer {
-                if point.x >= 0
-                    && point.x < display::WIDTH as i32
-                    && point.y >= 0
-                    && point.y < display::HEIGHT as i32
-                {
-                    base.blend(point.x as usize, point.y as usize, point.c)
-                }
-            }
-        }
-        for y in 0..display::HEIGHT {
-            for x in 0..display::WIDTH {
-                let blended = base.get(x, y);
-                let rgb = display::rgba_to_rgb(blended);
-                _ = grid.set(y, x, rgb);
-            }
-        }
-        display.render(&grid);
-
-        thread::sleep(Duration::from_millis(32));
-    }
+    ]
 }
 
 #[cfg(feature = "leds")]
