@@ -1,5 +1,6 @@
 use crate::display::{Animate, Group};
 use crate::snow;
+pub(crate) mod aine;
 pub(crate) mod fifteen;
 pub(crate) mod lia;
 pub(crate) mod santa;

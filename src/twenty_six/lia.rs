@@ -288,8 +288,8 @@ const COLOURS: [SpriteColour; 8] = [
         "x",
         Rgba {
             r: 255f32 / 255f32,
-            g: 255f32 / 255f32,
-            b: 255f32 / 255f32,
+            g: 0f32 / 255f32,
+            b: 0f32 / 255f32,
             a: 1.0,
         },
     ),
@@ -321,7 +321,7 @@ impl Lia {
         let sprite_5 = Sprite::new(&STRIPY_5, &COLOURS);
         let sprite_6 = Sprite::new(&STRIPY_6, &COLOURS);
         let sprite_7 = Sprite::new(&STRIPY_7, &COLOURS);
-        // let number = Sprite::new(&NUMBER_7, &COLOURS);
+        let number = Sprite::new(&NUMBER_7, &COLOURS);
         // let border = Sprite::new_at(&BORDER, &COLOURS, x, y);
 
         // Box::new(Lia {
@@ -373,14 +373,14 @@ impl Lia {
                 w: sprite_6.w,
                 h: sprite_6.h,
             }),
-            // Box::new(number),
-            Box::new(Lia {
-                points: sprite_7.render_at(x, y),
-                hue: 270.0,
-                index: 6.0,
-                w: sprite_7.w,
-                h: sprite_7.h,
-            }),
+            Box::new(number),
+            // Box::new(Lia {
+            //     points: sprite_7.render_at(x, y),
+            //     hue: 270.0,
+            //     index: 6.0,
+            //     w: sprite_7.w,
+            //     h: sprite_7.h,
+            // }),
         ])
     }
 }
