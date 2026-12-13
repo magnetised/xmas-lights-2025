@@ -1,13 +1,13 @@
 [Unit]
-Description=Das Blinkenlights
+Description=Christmas Lights
 After=network.target
 
 [Service]
 User=pi
 Group=pi
-WorkingDirectory=/home/pi/lights/blinken-lights
+WorkingDirectory=/home/garry/work/repos/xmas2025
 Environment="PATH=/home/pi/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-ExecStart=/usr/bin/mix lights
+ExecStart=/home/pi/.cargo/bin/cargo run --features leds --release
 Type=exec
 Restart=always
 
