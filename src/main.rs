@@ -23,7 +23,6 @@ mod twenty_six;
 mod year;
 
 use display::{rgba, Animate, Display, Layer, Points};
-use year::display_2026;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let orig_hook = panic::take_hook();
@@ -36,7 +35,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut grid = display::array(display::BLACK);
 
     // first is at top, so over everything else
-    let mut layers: Vec<Box<dyn Animate>> = display_2026();
+    let mut layers: Vec<Box<dyn Animate>> = twenty_six::animation();
 
     layers.reverse();
 
