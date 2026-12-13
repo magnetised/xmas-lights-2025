@@ -388,7 +388,7 @@ impl Lia {
 impl Animate for Lia {
     fn step(&mut self) -> Points {
         self.hue = (self.hue + 1.8) % 360.0;
-        self.index = (self.index + 0.1) % (BLUES.len() as f32);
+        self.index = (self.index + 0.2) % (BLUES.len() as f32);
         let p: Points = self
             .points
             .iter()
