@@ -1,8 +1,9 @@
 use crate::display::{rgba, Animate, Group};
 
 pub fn display_2026() -> Vec<Box<dyn Animate>> {
+    use crate::twenty_six::fifteen;
     use crate::twenty_six::santa;
-    vec![santa::Santa::new(0, 0)]
+    vec![fifteen::Fifteen::small(0, 14), santa::Santa::new(0, 0)]
 }
 
 pub fn display_2025() -> Vec<Box<dyn Animate>> {
