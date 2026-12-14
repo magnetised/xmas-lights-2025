@@ -1,6 +1,6 @@
 use crate::animation::Animation;
-use crate::display::{darken, rgba, Animate, Rgba, Sprite, SpriteColour, BLACKA, WHITE};
-use crate::sleigh;
+use crate::cycle::Cycle;
+use crate::display::{darken, rgba, Animate, Group, Rgba, Sprite, SpriteColour, BLACKA, WHITE};
 
 #[rustfmt::skip]
 const FRAME_0: [&str; 14] = [
@@ -19,40 +19,16 @@ const FRAME_0: [&str; 14] = [
     "      wwwww    ",
     "       wwww    ",
 ];
-// #[rustfmt::skip]
-// const FRAME_1: [&str; 13] = [
-//     "       b   ",
-//     "      o    ",
-//     "     ooo   ",
-//     "   o fff   ",
-//     "   o bfb   ",
-//     "    obbb w ",
-//     " w  oooooww",
-//     "w w ==x==ww",
-//     "w   oooooww",
-//     "wwwwwwwwwww",
-//     " wwwwwwwww ",
-//     "+  +    +  ",
-//     " ++++++++++",
-// ];
-// #[rustfmt::skip]
-// const FRAME_2: [&str; 13] = [
-//     "           ",
-//     "      ob   ",
-//     "     ooo   ",
-//     "  o  fff   ",
-//     "   o bfb   ",
-//     "    obbb w ",
-//     " w  oooooww",
-//     "w w ==x==ww",
-//     "w   oooooww",
-//     "wwwwwwwwwww",
-//     " wwwwwwwww ",
-//     "+  +    +  ",
-//     " ++++++++++",
-// ];
 
-const COLOURS: [SpriteColour; 4] = [
+const HO: [&str; 5] = [
+    "xx xx  xxxx  xx",
+    "xx xx xx  xx xx",
+    "xxxxx xx  xx xx",
+    "xx xx xx  xx   ",
+    "xx xx  xxxx  xx",
+];
+
+const COLOURS: [SpriteColour; 5] = [
     (
         "r",
         Rgba {
@@ -73,6 +49,7 @@ const COLOURS: [SpriteColour; 4] = [
             a: 1.0,
         },
     ),
+    ("x", WHITE),
 ];
 
 pub struct Santa {}
@@ -87,5 +64,14 @@ impl Santa {
             x,
             y,
         )
+    }
+    pub fn ho_ho_ho(x: i32, y: i32) -> Box<dyn Animate> {
+        let ho = Sprite::new(&HO, &COLOURS);
+        let w = ho.width() as i32 + 3;
+        Group::new(vec![
+            Cycle::new(ho.position(0, 0), 12.0),
+            Cycle::new(ho.position(w, 0), 66.0),
+            Cycle::new(ho.position(w * 2, 0), 223.0),
+        ])
     }
 }

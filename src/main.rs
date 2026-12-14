@@ -4,6 +4,7 @@ use std::{panic, process, thread};
 
 mod animation;
 mod bounce;
+mod cycle;
 mod display;
 mod leds;
 mod present;
