@@ -137,7 +137,7 @@ pub struct Aine {
     active: HashSet<usize>,
 }
 
-const C: u64 = 900;
+const C: u64 = 1000;
 const Q: u64 = C / 2;
 const S: u64 = 500;
 
