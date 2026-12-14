@@ -14,15 +14,7 @@ pub fn animation() -> Vec<Box<dyn Animate>> {
             end_t: Duration::from_millis(10_000),
             sprites: vec![
                 Box::new(Scroller::new(
-                    vec![
-                        Box::new(Scroller::new(
-                            vec![fifteen::Fifteen::small(0, 0)],
-                            0,
-                            14,
-                            -0.1,
-                        )),
-                        santa::Santa::ho_ho_ho(10, 0),
-                    ],
+                    vec![fifteen::Fifteen::small(0, 0), santa::Santa::ho_ho_ho(15, 0)],
                     5,
                     15,
                     -0.25,

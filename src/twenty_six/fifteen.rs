@@ -15,11 +15,10 @@ const LARGE: [&str; 10] = [
 ];
 
 #[rustfmt::skip]
-const SMALL: [&str; 6] = [
+const SMALL: [&str; 5] = [
     " xx  xxxxx",
     "xxx  xx   ",
     " xx  xxxx ",
-    " xx     xx",
     " xx     xx",
     "xxxx xxxx ",
 ];
@@ -155,7 +154,7 @@ impl Fifteen {
         let sprite = Sprite::new(&SMALL, &COLOURS);
         Box::new(Fifteen {
             points: sprite.render_at(x, y),
-            hue: 0.0,
+            hue: 93.0,
             w: sprite.w,
             h: sprite.h,
         })

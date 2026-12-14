@@ -69,9 +69,9 @@ impl Santa {
         let ho = Sprite::new(&HO, &COLOURS);
         let w = ho.width() as i32 + 3;
         Group::new(vec![
-            Cycle::new(ho.position(0, 0), 12.0),
-            Cycle::new(ho.position(w, 0), 66.0),
-            Cycle::new(ho.position(w * 2, 0), 223.0),
+            Cycle::new(ho.position(x + 0, 0), 12.0),
+            Cycle::new(ho.position(x + w, 0), 66.0),
+            Cycle::new(ho.position(x + w * 2, 0), 223.0),
         ])
     }
 }
