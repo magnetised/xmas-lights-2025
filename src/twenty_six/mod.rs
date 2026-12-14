@@ -25,7 +25,7 @@ pub fn animation() -> Vec<Box<dyn Animate>> {
                     ],
                     5,
                     15,
-                    -0.16,
+                    -0.20,
                 )),
                 santa::Santa::new(0, 0),
             ],
