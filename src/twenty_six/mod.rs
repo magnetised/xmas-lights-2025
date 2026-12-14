@@ -24,12 +24,12 @@ pub fn animation() -> Vec<Box<dyn Animate>> {
         },
         Step {
             start_t: Duration::from_millis(10_000),
-            end_t: Duration::from_millis(20_000),
+            end_t: Duration::from_millis(30_000),
             sprites: vec![lia::Lia::stripy(0, 0)],
         },
         Step {
-            start_t: Duration::from_millis(20_000),
-            end_t: Duration::from_millis(37_000),
+            start_t: Duration::from_millis(30_000),
+            end_t: Duration::from_millis(47_000),
             sprites: vec![aine::Aine::new()],
         },
     ];
